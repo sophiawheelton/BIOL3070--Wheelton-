@@ -1,7 +1,7 @@
 Final RMarkdown
 ================
 Sophia Wheelton
-2025-11-18
+2025-12-02
 
 - [ABSTRACT](#abstract)
 - [BACKGROUND](#background)
@@ -22,17 +22,17 @@ Sophia Wheelton
 
 # ABSTRACT
 
-CD24 is a surface marker present on cancer stem cells. Research into the
-relationship between CD24 and cancer will help build our understanding
-of the genetic basis of breast cancer. This knowledge will help in the
-improvement of current treatments, the development of new treatments,
-and will provide insight into the making of certain preventative
-measures. Bong et al., found that there was an positive relationship
-between the gene expression of CD24 and breast cancer. This means that
-increased CD24 expression was present in tumor breast tissue when
-compared to normal breast tissue. This might be evidence of a causal
-relationship, though additional research is needed to confirm that. Bong
-et al., also found that there were dozens of genes that had
+CD24 is a surface marker present on cancer stem cells. The total RNA
+sequences of 43 individuals with tumor breast tissue were compared to
+those of 43 individuals with normal breast tissue. GEO2R analysis was
+done to determine if gene expression of the CD24 surface marker differed
+significantly between the tumor and normal breast tissue. We found that
+no only was there a difference in expression levels, there was a
+positive relationship between the gene expression of CD24 and breast
+cancer. This means that increased CD24 gene expression was present in
+tumor breast tissue when compared to normal breast tissue. This might be
+evidence of a causal relationship, though additional research is needed
+to confirm that. We also found that there were dozens of genes that had
 statistically different expression levels between tumor and normal
 breast tissue. This complicates the suggested causal role as breast
 cancer may be caused by a combination of different genes instead of just
@@ -68,12 +68,17 @@ markers are to certain types of cancer (Jaggupilli and Elkord, 2012).
 Analyzing gene expression of CD24 and other genes in cancerous and
 normal tissue will help clarify some of these questions.
 
+Our research will help expand and clarify the research conducted by Pau
+et al. (2020). We will only analyze the one CD24 gene compared to the
+dozen Pau et al. (2010) researched. This will help us determine what
+role the CD24 gene plays in cancer separately from the other genes.
+
 # STUDY QUESTION AND HYPOTHESIS
 
 ## QUESTIONS
 
-How much does gene expression of CD24 differ between human cancer breast
-tissue and normal human breast tissue?
+Does gene expression of CD24 differ between human cancer breast tissue
+and normal human breast tissue?
 
 ## HYPOTHESIS
 
@@ -87,18 +92,22 @@ tissue.
 
 # METHODS
 
-Bong et al. collected total RNAs from individuals with breast cancer and
-normal tissues. The sample population consisted of women from Malaysia,
-China, and India. The age range was 22 to 79 years old.
+Pau et al. (2010) collected total RNAs from individuals with breast
+cancer and normal tissues. The sample population consisted of women from
+Malaysia, China, and India. The age range was 22 to 79 years old.
 
 The total RNAs were processed and hybridized on an oligonucleotide array
 chip (specifically the Affymetrix genechip U133A) for 16 hours. There
 was a total of 86 sets of gene expression data. Of these 86 sets, 43
 were from individuals with breast tumors and 43 were from individuals
 with normal breast tissue. The differences in gene expression between
-the tumor and normal groups was compared using paired t-tests (Bong et
-al., 2010). The Bonferroni multiple test correction was used to adjust
-the P-values for the false discovery rate.
+the tumor and normal groups was compared using paired t-tests (Pau et
+al., 2010). This allowed Pau et al. (2010) to calculate the P-value
+significance of the differing levels of gene expression. The Bonferroni
+multiple test correction was used to adjust the P-values for the false
+discovery rate. We then analyzed what the significant relationships
+meant in a broader context (i.e. determining how the difference in
+expression levels related to cancer).
 
 A significant issue present in this study and many other genetic studies
 is the false discovery rate. In studies where hundreds of relationships
@@ -165,7 +174,7 @@ BiocManager::install("GEOquery")
     ##     boot, class, cluster, codetools, foreign, KernSmooth, lattice, nlme, nnet,
     ##     rpart, spatial, survival
 
-    ## Old packages: 'digest'
+    ## Old packages: 'BiocManager', 'digest', 'readr', 'reticulate', 'tinytex', 'xml2'
 
 ``` r
 library(GEOquery)
@@ -224,7 +233,7 @@ BiocManager::install("limma")
     ##     boot, class, cluster, codetools, foreign, KernSmooth, lattice, nlme, nnet,
     ##     rpart, spatial, survival
 
-    ## Old packages: 'digest'
+    ## Old packages: 'BiocManager', 'digest', 'readr', 'reticulate', 'tinytex', 'xml2'
 
 ``` r
 library(limma)
@@ -366,7 +375,7 @@ BiocManager::install("GEOquery")
     ##     boot, class, cluster, codetools, foreign, KernSmooth, lattice, nlme, nnet,
     ##     rpart, spatial, survival
 
-    ## Old packages: 'digest'
+    ## Old packages: 'BiocManager', 'digest', 'readr', 'reticulate', 'tinytex', 'xml2'
 
 ``` r
 library(GEOquery)
@@ -392,7 +401,7 @@ BiocManager::install("limma")
     ##     boot, class, cluster, codetools, foreign, KernSmooth, lattice, nlme, nnet,
     ##     rpart, spatial, survival
 
-    ## Old packages: 'digest'
+    ## Old packages: 'BiocManager', 'digest', 'readr', 'reticulate', 'tinytex', 'xml2'
 
 ``` r
 library(limma)
@@ -421,10 +430,10 @@ gset <- getGEO("GSE15852", GSEMatrix =TRUE, AnnotGPL=TRUE)
 
     ## GSE15852_series_matrix.txt.gz
 
-    ## Using locally cached version: /tmp/Rtmp7VZ4mM/GSE15852_series_matrix.txt.gz
+    ## Using locally cached version: /tmp/Rtmpe3MUGK/GSE15852_series_matrix.txt.gz
 
     ## Using locally cached version of GPL96 found here:
-    ## /tmp/Rtmp7VZ4mM/GPL96.annot.gz
+    ## /tmp/Rtmpe3MUGK/GPL96.annot.gz
 
 ``` r
 if (length(gset) > 1) idx <- grep("GPL96", attr(gset, "names")) else idx <- 1
@@ -572,18 +581,18 @@ these gene relationships were not analyzed.
 
 # CONCLUSION
 
-We found a statistically significant relationship between CD24 gene
-expression levels in tumor breast tissue compared to normal breast
-tissue. Expression of the CD24 gene was increased in tumor breast
-tissue. This might suggest a causative relationship; however, additional
-research must be done to confirm this relationship. Although the CD24
-gene was significantly important, we found that there were dozens of
-genes with a significant relationship. This might suggest that multiple
-genes working together influence cancer development. Overall, the
-knowledge that CD24 is positively related to breast cancer helps build
-our understanding of the genetic basis of breast cancer. This increased
-understanding will help in the development of new treatment methods and
-preventative measures.
+We found that gene expression levels of CD24 did differ significantly
+between tumor breast tissue and normal breast tissue. Specifically,
+expression of the CD24 gene was increased in tumor breast tissue. This
+might suggest a causative relationship; however, additional research
+must be done to confirm this relationship. Although the CD24 gene was
+significantly important, we found that there were dozens of genes with a
+significant relationship. This might suggest that multiple genes working
+together influence cancer development. Overall, the knowledge that CD24
+is positively related to breast cancer helps build our understanding of
+the genetic basis of breast cancer. This increased understanding will
+help in the development of new treatment methods and preventative
+measures.
 
 # REFERENCES
 
